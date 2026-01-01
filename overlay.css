@@ -1,0 +1,30 @@
+#rm-status-overlay {
+  position: fixed;
+  right: 20px;
+  top: 120px;
+  z-index: 999999;
+  background: #ffffff;
+  padding: 14px 16px;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+  font-size: 14px;
+  max-width: 320px;
+  line-height: 1.4;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#rm-status-overlay .spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  border-top-color: #0b63ce;
+  margin-right: 8px;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+}

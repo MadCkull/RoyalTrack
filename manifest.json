@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "RoyalTrack",
+  "description": "Intercepts Royal Mail tracking links in Shopify, to fetch & show tracking Info",
+  "version": "1.2.0",
+
+  "permissions": ["tabs", "scripting", "storage"],
+
+  "host_permissions": [
+    "https://www.royalmail.com/*",
+    "https://admin.shopify.com/*",
+    "https://*.myshopify.com/*",
+    "https://*.shopify.com/*"
+  ],
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png",
+    "512": "icons/icon512.png"
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://admin.shopify.com/*",
+        "https://*.myshopify.com/*",
+        "https://*.shopify.com/*"
+      ],
+      "js": ["shopify_interceptor.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.royalmail.com/*"],
+      "js": ["royalmail_content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
